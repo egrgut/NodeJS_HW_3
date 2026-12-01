@@ -1,0 +1,89 @@
+@baseUrl = http://127.0.0.1:3030
+
+### HTML
+GET {{baseUrl}}
+
+
+### JS
+GET {{baseUrl}}/client.js
+
+### Greeting
+GET {{baseUrl}}/api/hello?name=Egor
+
+### Time
+GET {{baseUrl}}/api/time
+
+### Users list
+GET {{baseUrl}}/api/users
+
+### Create user
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "id": 2,
+  "username": "Maya"
+}
+
+### Duplicate ID
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "id": 2,
+  "username": "Duplicate"
+}
+
+### Invalid user data
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "id": -1,
+  "username": ""
+}
+
+### Wrong Content-Type
+POST {{baseUrl}}/api/users
+Content-Type: text/plain
+
+{"id": 3, "username": "Bob"}
+
+### !!! dont' work - Update user
+PUT {{baseUrl}}/api/users/2
+Content-Type: application/json
+
+{
+  "username": "Egor Updated"
+}
+
+### Check users after update
+GET {{baseUrl}}/api/users
+
+### Update missing user
+PUT {{baseUrl}}/api/users/999
+Content-Type: application/json
+
+{
+  "username": "Abc"
+}
+
+### Update invalid ID
+PUT {{baseUrl}}/api/users/abc
+Content-Type: application/json
+
+{
+  "username": "Test1234"
+}
+
+### don't work - Delete user
+DELETE {{baseUrl}}/api/users/2
+
+### Check users after delete
+GET {{baseUrl}}/api/users
+
+### Delete missing user
+DELETE {{baseUrl}}/api/users/999
+
+
+

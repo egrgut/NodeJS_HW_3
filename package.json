@@ -1,0 +1,16 @@
+{
+  "name": "lesson4_event_server",
+  "version": "1.0.0",
+  "description": "",
+
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && node build/app.js"
+  },
+  "private": "true",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
